@@ -316,7 +316,7 @@ spec:
     args: ["-fsSL", "http://{{ include "mychart.fullname" . }}/healthz"]
 ```
 
-Run with `helm test <release>`. Add `--logs` to stream pod logs; `--filter name=<n>` to run a single test. Tests are not run by `helm install` unless you also pass `--wait` and the chart relies on a separate testing pipeline — typically you run `helm test` after `helm install`.
+Run with `helm test <release>`. Add `--logs` to stream pod logs; `--filter name=<n>` to run a single test. Tests are **not** triggered by `helm install`/`upgrade` — `--wait` only governs resource readiness, not test execution. Run `helm test` explicitly as a follow-up step.
 
 Full docs: https://helm.sh/docs/topics/chart_tests/
 
@@ -409,7 +409,7 @@ helm dependency update <chart>                                      # sync chart
 helm package  <chart>                                               # produce .tgz
 ```
 
-`helm template` is offline (does not contact the API server) **except** when the chart calls the `lookup` function. Use it in CI.
+`helm template` is offline by default — it does not contact the API server, so the `lookup` function returns empty. Use it in CI for static rendering. To exercise `lookup` against a live cluster, use `--dry-run=server` on `install`/`upgrade` instead.
 
 ### Repos & registries
 
@@ -437,7 +437,7 @@ Full docs: https://helm.sh/docs/helm/ · `helm install`: https://helm.sh/docs/he
 
 ## Release Storage & State
 
-State is stored as Secrets (default) in the release's namespace, one Secret per revision: `sh.helm.release.v1.<release>.v<revision>`. Override via `HELM_DRIVER=configmap|sql|memory`.
+State is stored as Secrets (default) in the release's namespace, one Secret per revision: `sh.helm.release.v1.<release>.v<revision>`. Override via `HELM_DRIVER=secret|configmap|sql|memory` (`secret` is the default).
 
 `--history-max` (upgrade flag, default 10) caps revision count — older revisions are pruned.
 
