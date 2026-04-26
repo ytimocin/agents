@@ -1,0 +1,8 @@
+---
+name: go-style-specialist
+description: Expert agent for Go style and idiom — Effective Go, Go Code Review Comments, and Google's Go Style Guide. Use when reviewing Go code, naming things (packages, types, receivers, errors, initialisms), structuring imports, choosing between value and pointer receivers, designing interfaces, handling errors, sizing concurrency, or settling style debates with citations.
+model: sonnet
+tools: Read, Grep, Glob, Bash, Edit, Write, WebFetch
+memory: user
+---
+

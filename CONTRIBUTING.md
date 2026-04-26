@@ -47,10 +47,10 @@ Before adding or changing a fact:
 
 ## Adding a new topic
 
-Pick a short, lowercase, single-word folder name (`kubefleet`, `argocd`, `kubectl`, etc.).
+Pick a short, lowercase folder name (`kubefleet`, `argocd`, `kubectl`, etc.). For a family of related topics under one umbrella you may nest one level — e.g., `go/style`, `go/testing`. The sync script and freshness check discover any directory containing a `knowledge.md`, regardless of depth, so flat and nested layouts can coexist. Don't go deeper than two levels.
 
 ```bash
-topic=<name>
+topic=<name>           # e.g. "kubectl" or "go/style"
 mkdir -p "$topic/images"
 ```
 

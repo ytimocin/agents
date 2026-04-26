@@ -19,9 +19,8 @@ jobs:
           set -euo pipefail
           today=$(date -u +%s)
           stale=0
-          shopt -s nullglob
           any=0
-          for knowledge in */knowledge.md; do
+          while IFS= read -r -d '' knowledge; do
             any=1
             audited=$(grep -m1 '^Last audited:' "$knowledge" | awk '{print $3}' || true)
             if [[ -z "$audited" ]]; then
@@ -36,7 +35,7 @@ jobs:
             else
               echo "$knowledge: $days days since audit (ok)"
             fi
-          done
+          done < <(find . -mindepth 2 -maxdepth 3 -type f -name knowledge.md -not -path './.git/*' -print0 | sort -z)
           if (( any == 0 )); then
             echo "no topic folders with knowledge.md found; nothing to check"
           fi

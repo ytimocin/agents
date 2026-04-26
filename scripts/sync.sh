@@ -7,18 +7,20 @@
 # knowledge.md is the single source of truth — edit that. The three
 # tool-facing files are generated peers; CI runs this script and
 # fails the build if any of them drifts.
+#
+# Topic folders live at depth 1 or 2 (e.g., kubefleet/, go/style/) —
+# any directory at that depth containing a knowledge.md is treated as
+# a topic. The depth bound stops stray files in vendor or asset
+# subdirectories from accidentally being picked up as topics.
 
 set -euo pipefail
 
 repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
 
-shopt -s nullglob
-
 any_topic=0
-for topic_dir in */; do
-    knowledge="${topic_dir}knowledge.md"
-    [[ -f "$knowledge" ]] || continue
+while IFS= read -r -d '' knowledge; do
+    topic_dir="${knowledge%knowledge.md}"
     any_topic=1
 
     cp "$knowledge" "${topic_dir}codex.md"
@@ -32,7 +34,7 @@ for topic_dir in */; do
     fi
 
     echo "synced ${topic_dir}{claude,codex,copilot}.md from ${knowledge}"
-done
+done < <(find . -mindepth 2 -maxdepth 3 -type f -name knowledge.md -not -path './.git/*' -print0 | sort -z)
 
 if (( any_topic == 0 )); then
     echo "no topic folders with knowledge.md found; nothing to do" >&2

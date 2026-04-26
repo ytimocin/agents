@@ -12,7 +12,7 @@ Each topic folder holds one source of knowledge and three generated tool-facing 
 
 ```
 agents/
-  kubefleet/
+  kubefleet/                   # flat layout — single-word topic
     knowledge.md               # shared body — the only file edited by hand
     claude.frontmatter.yaml    # YAML header wrapped onto claude.md
     claude.md                  # generated: frontmatter + knowledge.md
@@ -20,6 +20,14 @@ agents/
     copilot.md                 # generated: knowledge.md verbatim (Copilot instructions)
     README.md                  # per-topic install guide
     images/                    # screenshots referenced by the README
+  go/                          # nested layout — umbrella with related sub-topics
+    style/
+      knowledge.md
+      claude.frontmatter.yaml
+      claude.md
+      codex.md
+      copilot.md
+      README.md
 ```
 
 CI regenerates `claude.md`, `codex.md`, and `copilot.md` from `knowledge.md` on every push and fails the build if any has drifted, so no tool ends up with different knowledge.
@@ -31,6 +39,7 @@ Pick the topic folder you care about and follow its `README.md` for install inst
 ## Topics
 
 - [argocd](argocd/) — declarative GitOps continuous delivery for Kubernetes (CNCF graduated)
+- [go/style](go/style/) — Go style and idiom (Effective Go, Code Review Comments, Google Go Style Guide)
 - [kubefleet](kubefleet/) — multi-cluster Kubernetes management (CNCF sandbox)
 - [kubernetes](kubernetes/) — the container orchestration platform itself (workloads, networking, storage, RBAC, troubleshooting)
 
