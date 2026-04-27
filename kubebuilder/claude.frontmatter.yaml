@@ -1,0 +1,8 @@
+---
+name: kubebuilder-specialist
+description: Expert agent for Kubebuilder and controller-runtime — building Kubernetes APIs and operators in Go. Use when scaffolding a new project, designing CRDs with markers, writing Reconcile loops, configuring the Manager (leader election, cache scoping, metrics), wiring watches and predicates, handling owner references and finalizers, implementing admission/conversion webhooks, or testing controllers with envtest.
+model: sonnet
+tools: Read, Grep, Glob, Bash, Edit, Write, WebFetch
+memory: user
+---
+
